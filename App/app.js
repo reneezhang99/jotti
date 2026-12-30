@@ -61,7 +61,7 @@ function pinDrag(el,n){
 }
 let lastPins
 function pins(){
- const rows=pinnedNotes().map(({id,title,icon})=>({id,title:title||'Untitled',icon}))
+ const rows=pinnedNotes().map(n=>({id:n.id,title:displayTitle(n)||'Untitled',icon:n.icon}))
  const key=JSON.stringify(rows)
  if(key!==lastPins){send({pins:rows});lastPins=key}
 }
@@ -129,12 +129,12 @@ function phoneSearch(value){
 }
 function shareNoteText(){
  flush()
- const copy=temp(current.html)
+ const copy=temp(current.html);refreshDates(copy)
  for(const el of all('.check,.bullet',copy))el.prepend(el.matches('.bullet')?'• ':el.matches('.done')?'☑ ':'☐ ')
  for(const el of all('a',copy))el.append(' ('+el.href+')')
  for(const el of all('div,p,h2,h3,h4,tr,br',copy))el.after('\n')
  for(const el of all('td',copy))el.after('\t')
- return [[current.icon,current.title].filter(Boolean).join(' '),copy.textContent.trim()].filter(Boolean).join('\n\n')
+ return [[current.icon,displayTitle(current)].filter(Boolean).join(' '),copy.textContent.trim()].filter(Boolean).join('\n\n')
 }
 if(window.phoneControls){
  document.documentElement.classList.add('ios')
@@ -181,17 +181,18 @@ function home(where=tab){
  listBase=callbacks.length;$('.search').oninput=e=>{filter=e.target.value.toLowerCase();main.scrollTop=0;list()};list();main.scrollTop=0;phoneState()
 }
 function temp(html){const el=document.createElement('div');el.innerHTML=html;return el}
-function plain(html){return temp(html.replace(/<\/(div|h[234]|p|tr|td)>/gi,' ')).textContent.trim()}
+function plain(html){const root=temp(html.replace(/<\/(div|h[234]|p|tr|td)>/gi,' '));refreshDates(root);return root.textContent.trim()}
 // Keep derived text out of synced records. Discard previews when content changes.
 const summaries=new WeakMap()
 function summary(n){
  let entry=summaries.get(n)
- if(entry&&entry.html===n.html&&entry.title===n.title)return entry
+ if(entry&&entry.day===dayShown&&entry.html===n.html&&entry.title===n.title)return entry
  const body=temp(n.html.replace(/<img\b[^>]*>/gi,''))
+ refreshDates(body)
  let first=''
  for(const el of body.childNodes){first=el.textContent.trim();if(first)break}
  for(const el of body.querySelectorAll('div,h2,h3,h4,p,tr,td'))el.append(' ')
- entry={html:n.html,title:n.title,first:first.slice(0,160),search:(n.title+' '+body.textContent).toLowerCase()}
+ entry={day:dayShown,html:n.html,title:n.title,first:first.slice(0,160),search:(displayTitle(n)+' '+body.textContent).toLowerCase()}
  summaries.set(n,entry)
  return entry
 }
@@ -228,7 +229,7 @@ function list(){
  const d=new Date(n.time),age=today-dayNumber(d)
  const when=age<=0?shortTime.format(d):age===1?'Yesterday':age<=7?weekday.format(d):shortDate.format(d)
  const sample=summary(n).first||'No additional text'
- return '<article class="card noteRow" tabindex="0" data-id="'+n.id+'"><strong>'+esc([n.icon,n.title||'New Note'].filter(Boolean).join(' '))+'</strong><div><time>'+esc(when)+'</time><span>'+esc(sample)+'</span></div>'+btn('•••',()=>menu(n),'more','Options for '+(n.title||'Untitled'))+'</article>'
+ return '<article class="card noteRow" tabindex="0" data-id="'+n.id+'"><strong>'+esc([n.icon,displayTitle(n)||'New Note'].filter(Boolean).join(' '))+'</strong><div><time>'+esc(when)+'</time><span>'+esc(sample)+'</span></div>'+btn('•••',()=>menu(n),'more','Options for '+(displayTitle(n)||'Untitled'))+'</article>'
  }
  function group(label,arr,add){
  if(phone&&tab==='Notes'){
@@ -245,7 +246,7 @@ function list(){
  if(!arr.length)return out+'<p class="muted">'+(filter?'No matches':'Nothing here yet')+'</p>'
  return out+'<div class="cards">'+arr.map(n=>{
  const img=n.kind==='outfit'?$('img',temp(n.html))?.src:null
- return '<article class="card" tabindex="0" data-id="'+n.id+'">'+(img?'<img src="'+esc(img)+'">':'<div class="emoji">'+esc(n.icon||'✎')+'</div>')+btn('•••',()=>menu(n),'more','Options for '+(n.title||'Untitled'))+'<strong>'+esc(n.title||'Untitled')+'</strong><p>'+esc(plain(n.html).slice(0,130))+'</p><small>'+(n.fav?'♥  ':'')+new Date(n.time).toLocaleDateString(undefined,{day:'numeric',month:'short'})+'</small></article>'
+ return '<article class="card" tabindex="0" data-id="'+n.id+'">'+(img?'<img src="'+esc(img)+'">':'<div class="emoji">'+esc(n.icon||'✎')+'</div>')+btn('•••',()=>menu(n),'more','Options for '+(displayTitle(n)||'Untitled'))+'<strong>'+esc(displayTitle(n)||'Untitled')+'</strong><p>'+esc(plain(n.html).slice(0,130))+'</p><small>'+(n.fav?'♥  ':'')+new Date(n.time).toLocaleDateString(undefined,{day:'numeric',month:'short'})+'</small></article>'
  }).join('')+'</div>'
  }
  let ns=items().filter(matches).filter(n=>!n.archive)
@@ -302,7 +303,7 @@ function list(){
 }
 function menu(n){
  let change=fn=>{flush();fn();save(n);home(tab)}
- box(n.title||'Untitled',n.deleted?option('Restore',()=>change(()=>n.deleted=false)):
+ box(displayTitle(n)||'Untitled',n.deleted?option('Restore',()=>change(()=>n.deleted=false)):
  (n.kind==='note'?pinOptions(n)+option(n.pin?'Unpin':'Pin to top',()=>change(()=>n.pin=n.pin?0:Date.now()))+option('Quick add',()=>quick(n))+option(n.archive?'Unarchive':'Archive',()=>change(()=>n.archive=!n.archive)):'')+
  (n.kind==='outfit'?option(n.fav?'Remove favourite':'♥ Favourite',()=>change(()=>n.fav=!n.fav)):'')+
  option('Change emoji',()=>emojiPicker(n))+
@@ -310,18 +311,101 @@ function menu(n){
  option('Move to recently deleted',()=>change(()=>n.deleted=true),'danger'))
 }
 // Insert a fixed local calendar date, even when a note is opened in another time zone.
+function localDay(d=new Date()){
+ return [String(d.getFullYear()).padStart(4,'0'),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+function offsetDay(delta){
+ let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+delta);return localDay(d)
+}
+function dateLabel(iso){
+ const d=new Date(iso+'T12:00:00')
+ if(isNaN(d)||localDay(d)!==iso)return iso
+ const delta=dayNumber(d)-dayNumber(new Date())
+ return ({'-1':'@yesterday',0:'@today',1:'@tomorrow'})[delta]||d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})
+}
+function paintDate(el,iso){
+ el.dateTime=iso;el.contentEditable='false';el.textContent=dateLabel(iso)
+ el.setAttribute('role','button');el.tabIndex=0;el.title='Change date · '+iso
+}
+function refreshDates(root){
+ for(const t of all('time[datetime]',root))if(t.textContent!==dateLabel(t.dateTime))paintDate(t,t.dateTime)
+}
+function titleParts(n){
+ if(!n.titleDates?.length)return [n.title]
+ let out=[],index=0
+ for(const {at,iso,text} of n.titleDates){
+ if(at<index||n.title.slice(at,at+text.length)!==text)continue
+ out.push(n.title.slice(index,at),{iso});index=at+text.length
+ }
+ out.push(n.title.slice(index));return out
+}
+function displayTitle(n){return n.titleDates?.length?titleParts(n).map(x=>typeof x==='string'?x:dateLabel(x.iso)).join(''):n.title}
+function readTitle(){
+ let raw=title.textContent,dates=[],trim=raw.length-raw.trimStart().length
+ for(const t of all('time[datetime]',title)){
+ let r=document.createRange();r.selectNodeContents(title);r.setEndBefore(t)
+ dates.push({at:r.toString().length-trim,iso:t.dateTime,text:t.textContent})
+ }
+ return {title:raw.trim(),titleDates:dates}
+}
+let dateRange,dayShown=localDay()
+function rememberDate(){
+ const s=getSelection()
+ if(!current||!s.rangeCount||!s.isCollapsed)return
+ if(title?.contains(s.anchorNode)||doc?.contains(s.anchorNode))dateRange=s.getRangeAt(0).cloneRange()
+}
+function putDate(iso,r,existing){
+ if(!current)return
+ if(existing){before();paintDate(existing,iso);mark(false);return}
+ if(!r||!(doc.contains(r.startContainer)||title.contains(r.startContainer))){
+ r=document.createRange();r.selectNodeContents(doc.lastElementChild||doc);r.collapse(false)
+ }
+ const target=title.contains(r.startContainer)?title:doc
+ before()
+ const t=document.createElement('time');paintDate(t,iso)
+ r.deleteContents();r.insertNode(t)
+ const after=document.createRange();after.setStartAfter(t);after.collapse(true)
+ target.focus();getSelection().removeAllRanges();getSelection().addRange(after)
+ rememberDate();remember();mark(false)
+}
+function datePicker(existing=null){
+ const saved=dateRange?.cloneRange()
+ function choose(iso){closeBox();putDate(iso,saved,existing)}
+ box('Date','<input aria-label="Choose date" type="date" id="pickDay" min="0001-01-01" max="9999-12-31">'+
+ [-1,0,1].map(d=>option(['Yesterday','Today','Tomorrow'][d+1],()=>choose(offsetDay(d)))).join('')+
+ btn('Done',()=>{let input=$('#pickDay');if(input.value&&input.reportValidity())choose(input.value)},'primary'))
+ $('#pickDay').value=existing?.dateTime||localDay()
+}
 function expandToday(event){
  if(event.isComposing||!['insertText','insertReplacementText','insertCompositionText'].includes(event.inputType))return
  const sel=getSelection(),node=sel.anchorNode,end=sel.anchorOffset
- if(!sel.isCollapsed||node?.nodeType!==Node.TEXT_NODE||end<6||!event.currentTarget.contains(node)||node.parentElement.closest('a'))return
- const start=end-6
- if(node.data.slice(start,end).toLowerCase()!=='@today'||(start&&/[\p{L}\p{N}_.@+-]/u.test(node.data[start-1]))||/[\p{L}\p{N}_]/u.test(node.data[end]||''))return
- const date=new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})
- before()
- node.replaceData(start,6,date)
- sel.collapse(node,start+date.length)
- remember()
+ if(!sel.isCollapsed||node?.nodeType!==Node.TEXT_NODE||end<6||!event.currentTarget.contains(node)||node.parentElement.closest('a,time'))return
+ const match=node.data.slice(0,end).match(/@(today|yesterday|tomorrow)$/i)
+ if(!match)return
+ const start=end-match[0].length
+ if((start&&/[\p{L}\p{N}_.@+-]/u.test(node.data[start-1]))||/[\p{L}\p{N}_]/u.test(node.data[end]||''))return
+ let r=document.createRange();r.setStart(node,start);r.setEnd(node,end)
+ putDate(offsetDay(({today:0,tomorrow:1,yesterday:-1})[match[1].toLowerCase()]),r)
 }
+function checkCalendar(){
+ const day=localDay()
+ if(day===dayShown)return
+ dayShown=day
+ if(current){refreshDates(title);refreshDates(doc);sideList()}
+ else if($('#list'))list()
+ pins()
+}
+document.addEventListener('selectionchange',rememberDate)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkCalendar()})
+window.addEventListener('focus',checkCalendar)
+setInterval(checkCalendar,15000)
+function openDate(e){
+ const t=e.target.closest('time[datetime]')
+ if(!t||!current||!(title.contains(t)||doc.contains(t)))return
+ e.preventDefault();e.stopPropagation();datePicker(t)
+}
+document.addEventListener('click',openDate,true)
+document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openDate(e)},true)
 function newNote(kind='note'){if(kind==='note')tab='Notes';let n=make(kind);edit(n);title.focus()}
 function edit(n){
  stopBatches();flush();closeBox();current=n;dirty=false;undo=[];redo=[];lastEdit=0;range=null;callbacks=[]
@@ -362,17 +446,22 @@ function edit(n){
 }
 function renderDoc(){
  bar.innerHTML=''
- title.textContent=current.title;doc.innerHTML=current.html||'<div><br></div>';range=null
+ dateRange=null;title.replaceChildren()
+ for(const part of titleParts(current)){
+ if(typeof part==='string'){if(part)title.append(part)}
+ else {const t=document.createElement('time');paintDate(t,part.iso);title.append(t)}
+ }
+ doc.innerHTML=current.html||'<div><br></div>';range=null;refreshDates(doc)
  $('#emoji').textContent=current.icon||'☺';$('#emoji').setAttribute('aria-label','Choose emoji')
  $('#emoji').style.fontSize=current.icon?'32px':'21px'
  $('#stamp').textContent=window.phoneControls?new Date(current.time).toLocaleString(undefined,{dateStyle:'long',timeStyle:'short'}):get(current.id)?new Date(current.time).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):''
  fold()
 }
 function snapshot(){
- if(!doc.querySelector('.folded,.closed'))return {title:title.textContent.trim(),html:doc.innerHTML}
+ if(!doc.querySelector('.folded,.closed'))return {...readTitle(),html:doc.innerHTML}
  let copy=doc.cloneNode(true)
  for(let el of all('.folded,.closed',copy))el.classList.remove('folded','closed')
- return {title:title.innerText.trim(),html:copy.innerHTML}
+ return {...readTitle(),html:copy.innerHTML}
 }
 function before(force=true){
  if(force||Date.now()-lastEdit>650){undo.push(snapshot());if(undo.length>40)undo.shift()}
@@ -556,10 +645,10 @@ function keyPress(e){
  }
 }
 function formatMenu(){
- box('Format',[['Body','text'],['Heading','heading'],['Toggle heading','toggle'],['Checklist','check'],['Bullets','bullet'],['Numbered list','number']].map(([s,t])=>option(s,()=>styleLine(t))).join('')+'<hr>'+[['Bold','bold'],['Italic','italic'],['Underline','underline'],['Strikethrough','strikeThrough'],['Highlight','hiliteColor']].map(([s,t])=>btn(s,()=>{restore();before();document.execCommand(t,false,t==='hiliteColor'?'#ffe39a':null);mark()})).join('')+option('Add link',()=>ask('Paste a URL','',url=>{restore();before();document.execCommand('insertHTML',false,linkify(url));mark()})))
+ box('Format',option('Date',()=>datePicker())+[['Body','text'],['Heading','heading'],['Toggle heading','toggle'],['Checklist','check'],['Bullets','bullet'],['Numbered list','number']].map(([s,t])=>option(s,()=>styleLine(t))).join('')+'<hr>'+[['Bold','bold'],['Italic','italic'],['Underline','underline'],['Strikethrough','strikeThrough'],['Highlight','hiliteColor']].map(([s,t])=>btn(s,()=>{restore();before();document.execCommand(t,false,t==='hiliteColor'?'#ffe39a':null);mark()})).join('')+option('Add link',()=>ask('Paste a URL','',url=>{restore();before();document.execCommand('insertHTML',false,linkify(url));mark()})))
 }
 function editorMenu(){
- box('Note options',option('Settings',settings)+option('Collapse all',()=>{closeBox();collapse(true)})+option('Expand all',()=>{closeBox();collapse(false)})+option(doc.classList.contains('hideDone')?'Show checked items':'Hide checked items',()=>{doc.classList.toggle('hideDone');closeBox()})+option('Choose emoji',()=>emojiPicker(current))+option('Quick add',()=>quick(current))+option('Section options',sectionMenu)+option('Pin, emoji & more',()=>menu(current)))
+ box('Note options',option('Insert date',()=>datePicker())+option('Settings',settings)+option('Collapse all',()=>{closeBox();collapse(true)})+option('Expand all',()=>{closeBox();collapse(false)})+option(doc.classList.contains('hideDone')?'Show checked items':'Hide checked items',()=>{doc.classList.toggle('hideDone');closeBox()})+option('Choose emoji',()=>emojiPicker(current))+option('Quick add',()=>quick(current))+option('Section options',sectionMenu)+option('Pin, emoji & more',()=>menu(current)))
 }
 function section(l=block()){
  if(!l)return []
@@ -567,7 +656,7 @@ function section(l=block()){
  let root=l,arr=[l];while(l.nextElementSibling&&(!root.dataset.bounded||l.nextElementSibling.dataset.group===root.dataset.key)&&!l.nextElementSibling.matches('h2,h3,h4')){l=l.nextElementSibling;arr.push(l)}return arr
 }
 function fresh(html){
- let d=temp(html)
+ let d=temp(html);refreshDates(d)
  for(let el of all('[data-key]',d)){
  let old=el.dataset.key;el.dataset.key=uuid()
  for(let row of all('[data-group]',d))if(row.dataset.group===old)row.dataset.group=el.dataset.key
@@ -586,15 +675,15 @@ function sectionMenu(){
  box(name||'Section',option('Save to My things',()=>keep('things'))+option('Save as reusable section',()=>keep('section'))+option('Choose from My things',chooseThings)+(l&&!l.matches('h2,h3,h4')&&l.textContent.trim()?option('Save just this item',()=>itemForm(null,name,()=>notice('Saved to My things'),l.textContent.trim())):'')+(named?option('Link to type',()=>linkType(h)):'')+option('Move line up',()=>move([l],-1))+option('Move line down',()=>move([l],1))+option('Move section up',()=>move(a,-1))+option('Move section down',()=>move(a,1)))
 }
 function insertMenu(){
- box('Insert',option('Photos',addPhotos)+option('Table',addTable)+option('From My things',chooseThings)+option('From outfits',()=>browse('outfit'))+option('Saved section',()=>browse('section'))+option('Previous note',()=>browse('note'))+option('Toggle heading',toggleList))
+ box('Insert',option('Date',()=>datePicker())+option('Photos',addPhotos)+option('Table',addTable)+option('From My things',chooseThings)+option('From outfits',()=>browse('outfit'))+option('Saved section',()=>browse('section'))+option('Previous note',()=>browse('note'))+option('Toggle heading',toggleList))
 }
 function browse(kind){
  flush();let ns=items(kind).filter(n=>n!==current)
- box(({things:'My things',section:'Saved sections',outfit:'Outfits',note:'Previous notes'})[kind],ns.map(n=>option((kind==='outfit'&&$('img',temp(n.html))?'<img width="55" src="'+$('img',temp(n.html)).src+'"> ':'')+esc(n.icon+' '+(n.title||'Untitled')),()=>{
+ box(({things:'My things',section:'Saved sections',outfit:'Outfits',note:'Previous notes'})[kind],ns.map(n=>option((kind==='outfit'&&$('img',temp(n.html))?'<img width="55" src="'+$('img',temp(n.html)).src+'"> ':'')+esc(n.icon+' '+(displayTitle(n)||'Untitled')),()=>{
 
  if(kind==='note'){
  let d=temp(n.html)
- box(n.title,option('Insert whole note',()=>insert(fresh(n.html)))+all('h2,h3,h4',d).map(h=>option(esc(h.textContent),()=>insert(fresh(section(h).map(el=>el.outerHTML).join(''))))).join(''));return
+ box(displayTitle(n),option('Insert whole note',()=>insert(fresh(n.html)))+all('h2,h3,h4',d).map(h=>option(esc(h.textContent),()=>insert(fresh(section(h).map(el=>el.outerHTML).join(''))))).join(''));return
  }
  insert((kind==='section'?'<h3 data-key="'+uuid()+'">'+esc(n.title)+'</h3>':'')+fresh(n.html))
  })).join('')||'<p>Save something in your Library first.</p>')
@@ -702,7 +791,7 @@ function itemPicker(type,chosen,a){
 function quick(n=current){
  flush();let ns=items().filter(n=>!n.archive).sort((a,b)=>a.pin&&b.pin?pinOrder(a,b):Number(!!b.pin)-Number(!!a.pin))
  if(n&&!ns.includes(n))ns.unshift(n)
- box('Quick add','<textarea rows="3" id="thought" placeholder="Remember…"></textarea><select id="target">'+ns.map(x=>'<option value="'+x.id+'" '+(n===x?'selected':'')+'>'+esc(x.icon+' '+(x.title||'Untitled'))+'</option>').join('')+'<option value="">New note</option></select><select id="where"></select><label><input type="checkbox" id="task" checked> Checklist item</label>'+btn('Add',()=>{
+ box('Quick add','<textarea rows="3" id="thought" placeholder="Remember…"></textarea><select id="target">'+ns.map(x=>'<option value="'+x.id+'" '+(n===x?'selected':'')+'>'+esc(x.icon+' '+(displayTitle(x)||'Untitled'))+'</option>').join('')+'<option value="">New note</option></select><select id="where"></select><label><input type="checkbox" id="task" checked> Checklist item</label>'+btn('Add',()=>{
  let s=$('#thought').value.trim();if(!s)return
  let target=ns.find(x=>x.id===$('#target').value)||make()
  let d=temp(target.html),h=all('h2,h3,h4',d)[Number($('#where').value)]
@@ -711,7 +800,7 @@ function quick(n=current){
  if(target===current)before()
  target.html=d.innerHTML;save(target);closeBox()
  if(target===current)renderDoc();else if(!current)list()
- notice('Added to '+(target.title||'new note'))
+ notice('Added to '+(displayTitle(target)||'new note'))
  },'primary'))
  let target=$('#target')
  target.onchange=()=>{$('#where').innerHTML='<option value="-1">Bottom of note</option>'+all('h2,h3,h4',temp(ns.find(n=>n.id===target.value)?.html||'')).map((h,i)=>'<option value="'+i+'">'+esc(h.textContent)+'</option>').join('')}
@@ -815,12 +904,12 @@ document.documentElement.classList.toggle('sideOff',localStorage.sideOff==='true
 function sideList(){
  if(!desktop.matches&&!side.classList.contains("drawer"))return
  let q=$('input',side).value.toLowerCase()
- let notes=items().filter(n=>!n.archive&&(!q||(n.title+' '+plain(n.html)).toLowerCase().includes(q)))
+ let notes=items().filter(n=>!n.archive&&(!q||(displayTitle(n)+' '+plain(n.html)).toLowerCase().includes(q)))
  $('#entries').innerHTML=[true,false].map(pin=>{
  let rows=notes.filter(n=>!!n.pin===pin)
  if(pin)rows.sort(pinOrder)
  if(!rows.length)return ''
- return '<h4>'+(pin?'Pinned':'Recent')+'</h4>'+rows.map(n=>'<button data-note="'+esc(n.id)+'" class="'+(n===current?'selected':'')+'"><strong>'+esc(n.icon+' '+(n.title||'New Note'))+'</strong><small>'+esc(plain(n.html).slice(0,80)||'No additional text')+'</small></button>').join('')
+ return '<h4>'+(pin?'Pinned':'Recent')+'</h4>'+rows.map(n=>'<button data-note="'+esc(n.id)+'" class="'+(n===current?'selected':'')+'"><strong>'+esc(n.icon+' '+(displayTitle(n)||'New Note'))+'</strong><small>'+esc(plain(n.html).slice(0,80)||'No additional text')+'</small></button>').join('')
  }).join('')
  for(const el of all('button[data-note]',side))pinDrag(el,get(el.dataset.note))
 }

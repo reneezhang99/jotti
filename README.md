@@ -1,6 +1,6 @@
 # Jotti
 
-A personal notebook for iPhone, iPad and Mac. Start with a blank page, mix text and checklists, then fold long lists into sections. Pin notes, reuse items from your library, or type `@today` to insert the current local date in a title or note.
+A personal notebook for iPhone, iPad and Mac. Start with a blank page, mix text and checklists, then fold long lists into sections. Pin notes, reuse items from your library, or type `@today` in a title or note. It becomes `@yesterday` the next day, then shows the full date. Tap a date to change it or use the Date menu for a different day.
 
 <img src="Screenshots/01-notes.png" width="30%" alt="Pinned notes"> <img src="Screenshots/02-coast.png" width="30%" alt="Weekend packing list"> <img src="Screenshots/04-dinner.png" width="30%" alt="Dinner plans in dark mode">
 

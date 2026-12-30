@@ -333,6 +333,7 @@ private struct PhoneControls: View {
                     item("Redo","arrow.uturn.forward","historyMove(redo,undo)")
                 }
                 item("Quick Add","plus","quick(current)")
+                item("Insert Date","calendar","datePicker()")
                 item("Choose Emoji","face.smiling","emojiPicker(current)")
                 item("Collapse All","chevron.up","collapse(true)")
                 item("Expand All","chevron.down","collapse(false)")
@@ -396,6 +397,7 @@ private struct PhoneControls: View {
             item("Toggle Heading","chevron.down","toggleList()")
             item("My Things","bag","chooseThings()")
             item("Section Options","list.bullet.indent","sectionMenu()")
+            item("Date","calendar","datePicker()")
             item("More Formatting","textformat","formatMenu()")
         } label: { icon("textformat",width:52,size:20) }.accessibilityLabel("Formatting")
     }
