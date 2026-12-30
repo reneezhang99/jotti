@@ -1,0 +1,617 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		16C74A8F944F552AE33F9EFD /* Share.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9F25A548541A7173E29187 /* Share.swift */; };
+		4C0AA852D97B14C30011EEA5 /* style.css in Resources */ = {isa = PBXBuildFile; fileRef = E5CD9556397952EE5E47F29A /* style.css */; };
+		4C5AD397B2462B1A4F058E99 /* Widget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D757D516DF703C946DDBBB8D /* Widget.swift */; };
+		51BC342B7FF17F7305D0E090 /* seed.js in Resources */ = {isa = PBXBuildFile; fileRef = 10EC679AB21F9007D5564F4B /* seed.js */; };
+		6206FCEF0E6549F1EF0FF4DB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2BDD4B2D3C1713954DAD6841 /* Assets.xcassets */; };
+		62C17B34027A91F38EDA5637 /* Jotti.swift in Sources */ = {isa = PBXBuildFile; fileRef = 970AE0D507EA71B9E11A6BCF /* Jotti.swift */; };
+		6B6ED15F8BB9B15684CDA39B /* app.js in Resources */ = {isa = PBXBuildFile; fileRef = ABAAA356EFF85D888B078DE3 /* app.js */; };
+		B65BFD620FB5EB04C19F9B95 /* JottiShare.appex in Embed Extensions */ = {isa = PBXBuildFile; fileRef = B45B5C6867E03C305B188183 /* JottiShare.appex */; };
+		D0EAAF614FF88CBB7F18B974 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 7E66470596EF6ED64E7CD796 /* index.html */; };
+		D307BFC8098A3B9A776FAB06 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D9A0F252FAD4A34041DAE8D /* Foundation.framework */; };
+		E231D5F2CCEF982B76AD5F46 /* JottiWidget.appex in Embed Extensions */ = {isa = PBXBuildFile; fileRef = 1B59F55BE4488B029FDA5BD8 /* JottiWidget.appex */; };
+		E35107C352C9F9F1269FD2A5 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D9A0F252FAD4A34041DAE8D /* Foundation.framework */; };
+		FB5E038DE3F75560D0488E55 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D9A0F252FAD4A34041DAE8D /* Foundation.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		233A76E62E2CFBD7ACB9B60F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 061EDA81DC0EDE4862448477 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A8F8E628AF2CABED1A18F84B;
+			remoteInfo = JottiShare;
+		};
+		AE57FC9075B45A464507C99A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 061EDA81DC0EDE4862448477 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FEE7EC0DD438B445B36F9AF5;
+			remoteInfo = JottiWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8D09069E9B04387FE7D18C17 /* Embed Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E231D5F2CCEF982B76AD5F46 /* JottiWidget.appex in Embed Extensions */,
+				B65BFD620FB5EB04C19F9B95 /* JottiShare.appex in Embed Extensions */,
+			);
+			name = "Embed Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0FD4CEC00792EE5B0F848F88 /* Jotti.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Jotti.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		10EC679AB21F9007D5564F4B /* seed.js */ = {isa = PBXFileReference; includeInIndex = 1; path = seed.js; sourceTree = "<group>"; };
+		1B59F55BE4488B029FDA5BD8 /* JottiWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = JottiWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2BDD4B2D3C1713954DAD6841 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3D9A0F252FAD4A34041DAE8D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		6B9F25A548541A7173E29187 /* Share.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Share.swift; sourceTree = "<group>"; };
+		7E66470596EF6ED64E7CD796 /* index.html */ = {isa = PBXFileReference; includeInIndex = 1; path = index.html; sourceTree = "<group>"; };
+		970AE0D507EA71B9E11A6BCF /* Jotti.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Jotti.swift; sourceTree = "<group>"; };
+		ABAAA356EFF85D888B078DE3 /* app.js */ = {isa = PBXFileReference; includeInIndex = 1; path = app.js; sourceTree = "<group>"; };
+		B45B5C6867E03C305B188183 /* JottiShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = JottiShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D757D516DF703C946DDBBB8D /* Widget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Widget.swift; sourceTree = "<group>"; };
+		E5CD9556397952EE5E47F29A /* style.css */ = {isa = PBXFileReference; includeInIndex = 1; path = style.css; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5329700A3AC2A17A975BA49D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FB5E038DE3F75560D0488E55 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9CBD62A3582E5914B4779F6A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D307BFC8098A3B9A776FAB06 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D8346F430E87B2F4FD5B9815 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E35107C352C9F9F1269FD2A5 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0254D60FEBB9EDCF6009F55E /* Share */ = {
+			isa = PBXGroup;
+			children = (
+				6B9F25A548541A7173E29187 /* Share.swift */,
+			);
+			name = Share;
+			path = Share;
+			sourceTree = "<group>";
+		};
+		292C1C15A5FDBAA6B67F8E1F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				970AE0D507EA71B9E11A6BCF /* Jotti.swift */,
+				7E66470596EF6ED64E7CD796 /* index.html */,
+				ABAAA356EFF85D888B078DE3 /* app.js */,
+				10EC679AB21F9007D5564F4B /* seed.js */,
+				E5CD9556397952EE5E47F29A /* style.css */,
+				2BDD4B2D3C1713954DAD6841 /* Assets.xcassets */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		4CCD961829F5F7A909CE191F = {
+			isa = PBXGroup;
+			children = (
+				E0C15301EB31FCCFFB5ED437 /* Products */,
+				D568025EA935851465E6D444 /* Frameworks */,
+				292C1C15A5FDBAA6B67F8E1F /* App */,
+				7E2C7D01878AFD761B34FB25 /* Widget */,
+				0254D60FEBB9EDCF6009F55E /* Share */,
+			);
+			sourceTree = "<group>";
+		};
+		7E2C7D01878AFD761B34FB25 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				D757D516DF703C946DDBBB8D /* Widget.swift */,
+			);
+			name = Widget;
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		98A84B4AB1C35AB61B52CF41 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				3D9A0F252FAD4A34041DAE8D /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		D568025EA935851465E6D444 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				98A84B4AB1C35AB61B52CF41 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E0C15301EB31FCCFFB5ED437 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0FD4CEC00792EE5B0F848F88 /* Jotti.app */,
+				1B59F55BE4488B029FDA5BD8 /* JottiWidget.appex */,
+				B45B5C6867E03C305B188183 /* JottiShare.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A8F8E628AF2CABED1A18F84B /* JottiShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3828F5B2B69DDC8F5A274D4D /* Build configuration list for PBXNativeTarget "JottiShare" */;
+			buildPhases = (
+				FC615DF1DAF0B1CA5D408FE3 /* Sources */,
+				5329700A3AC2A17A975BA49D /* Frameworks */,
+				42F536E5CBB7C751C74E0A2F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JottiShare;
+			productName = JottiShare;
+			productReference = B45B5C6867E03C305B188183 /* JottiShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		FE3A0D295728A36E84BB2D74 /* Jotti */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FDBB67E2D1E5BFBCB1C69AAC /* Build configuration list for PBXNativeTarget "Jotti" */;
+			buildPhases = (
+				48A5CA09BB32AA814E813C94 /* Sources */,
+				9CBD62A3582E5914B4779F6A /* Frameworks */,
+				F02076C6629EE681BD3460A5 /* Resources */,
+				8D09069E9B04387FE7D18C17 /* Embed Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E568C74D2DFA91C46A4D633F /* PBXTargetDependency */,
+				B99495E26F2E7D58C7204186 /* PBXTargetDependency */,
+			);
+			name = Jotti;
+			productName = Jotti;
+			productReference = 0FD4CEC00792EE5B0F848F88 /* Jotti.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FEE7EC0DD438B445B36F9AF5 /* JottiWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6C1957659CCCC2CF28883EFF /* Build configuration list for PBXNativeTarget "JottiWidget" */;
+			buildPhases = (
+				37C7F59509B5F361AA3B9FFD /* Sources */,
+				D8346F430E87B2F4FD5B9815 /* Frameworks */,
+				520A4C9C26DA9B9457C789B5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JottiWidget;
+			productName = JottiWidget;
+			productReference = 1B59F55BE4488B029FDA5BD8 /* JottiWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		061EDA81DC0EDE4862448477 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = F1121E226001B4944C580D4C /* Build configuration list for PBXProject "Jotti" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4CCD961829F5F7A909CE191F;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E0C15301EB31FCCFFB5ED437 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FE3A0D295728A36E84BB2D74 /* Jotti */,
+				FEE7EC0DD438B445B36F9AF5 /* JottiWidget */,
+				A8F8E628AF2CABED1A18F84B /* JottiShare */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		42F536E5CBB7C751C74E0A2F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		520A4C9C26DA9B9457C789B5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F02076C6629EE681BD3460A5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0EAAF614FF88CBB7F18B974 /* index.html in Resources */,
+				6B6ED15F8BB9B15684CDA39B /* app.js in Resources */,
+				51BC342B7FF17F7305D0E090 /* seed.js in Resources */,
+				4C0AA852D97B14C30011EEA5 /* style.css in Resources */,
+				6206FCEF0E6549F1EF0FF4DB /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		37C7F59509B5F361AA3B9FFD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C5AD397B2462B1A4F058E99 /* Widget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		48A5CA09BB32AA814E813C94 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				62C17B34027A91F38EDA5637 /* Jotti.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FC615DF1DAF0B1CA5D408FE3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				16C74A8F944F552AE33F9EFD /* Share.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B99495E26F2E7D58C7204186 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = JottiShare;
+			target = A8F8E628AF2CABED1A18F84B /* JottiShare */;
+			targetProxy = 233A76E62E2CFBD7ACB9B60F /* PBXContainerItemProxy */;
+		};
+		E568C74D2DFA91C46A4D633F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = JottiWidget;
+			target = FEE7EC0DD438B445B36F9AF5 /* JottiWidget */;
+			targetProxy = AE57FC9075B45A464507C99A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		06EC1E380AEFA469A65A162A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		36FD4C98E7B9788C96F5F971 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = App/Cloud.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = App/Mac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../Frameworks @executable_path/../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.jotti;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3CCF05BAA9A32522B8EAAC4B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Share/Cloud.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Share/Mac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Share/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../Frameworks @executable_path/../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.jotti.share;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		6F1F45221AF061DCD1DD86E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Widget/Cloud.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Widget/Mac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Widget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../Frameworks @executable_path/../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.jotti.widget;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9F4F5B1E9CED61170147F3EC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Share/Cloud.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Share/Mac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Share/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../Frameworks @executable_path/../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.jotti.share;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DD3257D2D6B3A81CCCCEC825 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F7B355B6190FEE4A005FFD46 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = App/Cloud.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = App/Mac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../Frameworks @executable_path/../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.jotti;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FB158ADB93A5C7DFFBF9A49C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Widget/Cloud.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Widget/Mac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Widget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../Frameworks @executable_path/../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.jotti.widget;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3828F5B2B69DDC8F5A274D4D /* Build configuration list for PBXNativeTarget "JottiShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3CCF05BAA9A32522B8EAAC4B /* Release */,
+				9F4F5B1E9CED61170147F3EC /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6C1957659CCCC2CF28883EFF /* Build configuration list for PBXNativeTarget "JottiWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F1F45221AF061DCD1DD86E3 /* Release */,
+				FB158ADB93A5C7DFFBF9A49C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1121E226001B4944C580D4C /* Build configuration list for PBXProject "Jotti" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DD3257D2D6B3A81CCCCEC825 /* Debug */,
+				06EC1E380AEFA469A65A162A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FDBB67E2D1E5BFBCB1C69AAC /* Build configuration list for PBXNativeTarget "Jotti" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F7B355B6190FEE4A005FFD46 /* Release */,
+				36FD4C98E7B9788C96F5F971 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 061EDA81DC0EDE4862448477 /* Project object */;
+}

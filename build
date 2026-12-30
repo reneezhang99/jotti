@@ -1,0 +1,6 @@
+#!/bin/zsh
+cd "${0:A:h}" || exit 1
+xcodebuild -project Jotti.xcodeproj -scheme Jotti -destination "${1:-platform=macOS}" -derivedDataPath "$PWD/.build" CODE_SIGNING_ALLOWED=NO SWIFT_ACTIVE_COMPILATION_CONDITIONS=LOCAL build > "${2:-mac}.log" 2>&1
+result=$?
+grep -E 'error:|BUILD |warning: ' "${2:-mac}.log" | tail -15
+exit $result
